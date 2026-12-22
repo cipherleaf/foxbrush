@@ -1,5 +1,7 @@
 # Foxbrush
 
+<img src="assets/logo.png" width="128" alt="Foxbrush logo">
+
 Brush the edges of your MacBook trackpad to control things. A small menu bar app.
 
 ## Install
@@ -48,3 +50,7 @@ brew services start foxbrush
 brew services stop foxbrush
 brew uninstall foxbrush
 ```
+## License
+
+The code is MIT licensed. The logo and icons in `assets/` are not: all rights reserved.
+

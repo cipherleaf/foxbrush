@@ -1,6 +1,6 @@
 import AppKit
 
-let appVersion = "0.1.0"
+let appVersion = "0.1.1"
 
 // `foxbrush --doctor` reports what works on this Mac, without changing anything.
 if CommandLine.arguments.contains("--doctor") {
@@ -91,7 +91,10 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         defaults.register(defaults: ["on": true, "width": 0.12, "speed": 1.5])
         load()
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        statusItem.button?.image = NSImage(systemSymbolName: "rectangle.dashed", accessibilityDescription: "Foxbrush")
+        let mark = Bundle.main.image(forResource: "menubar")
+        mark?.size = NSSize(width: 18, height: 18)
+        mark?.isTemplate = true   // macOS recolours it for light and dark menu bars
+        statusItem.button?.image = mark
         statusItem.menu = NSMenu()
         statusItem.menu?.delegate = self
 

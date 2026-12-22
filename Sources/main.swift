@@ -1,6 +1,6 @@
 import AppKit
 
-let appVersion = "0.1.1"
+let appVersion = "0.1.2"
 
 // `foxbrush --doctor` reports what works on this Mac, without changing anything.
 if CommandLine.arguments.contains("--doctor") {
@@ -146,6 +146,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
             tick()
             hud.show(direction > 0 ? "forward.fill" : "backward.fill", level: nil, text: "Skip")
         case .mute:
+            if defaults.bool(forKey: "off:mute") { return }
             Volume.muted.toggle()
             tick()
             hud.show(Volume.muted ? "speaker.slash.fill" : "speaker.wave.2.fill",
@@ -221,7 +222,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         for (_, name) in edgeNames {
             add(name, #selector(toggle), on: !defaults.bool(forKey: "off:\(name)"), value: "off:\(name)")
         }
-        add("Double tap top right: mute", nil)
+        add("Double tap top right: mute", #selector(toggle), on: !defaults.bool(forKey: "off:mute"), value: "off:mute")
         menu.addItem(.separator())
         submenu("Sensitivity", "speed", [("Low", 1), ("Medium", 1.5), ("High", 2), ("Very high", 3)])
         submenu("Edge width", "width", [("Narrow", 0.08), ("Medium", 0.12), ("Wide", 0.18)])

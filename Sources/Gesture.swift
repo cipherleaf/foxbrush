@@ -79,8 +79,8 @@ struct Gesture {
         defer { start = nil; last = nil; active = nil; blocked = false }
         guard let s = start, !blocked, active == nil else { return [] }
         let corner = max(edgeWidth, 0.15)
-        guard s.x > 1 - corner, s.y > 1 - corner, travel < 0.03, time - startTime < 0.25 else { return [] }
-        if time - lastTap < 0.45 { lastTap = -10; return [.mute] }
+        guard s.x > 1 - corner, s.y > 1 - corner, travel < 0.03, time - startTime < 0.5 else { return [] }
+        if time - lastTap < 0.7 { lastTap = -10; return [.mute] }
         lastTap = time
         return []
     }
